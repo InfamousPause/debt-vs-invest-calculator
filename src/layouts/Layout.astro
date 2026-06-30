@@ -1,23 +1,74 @@
+---
+// src/layouts/Layout.astro
+import '../styles/global.css';
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="en" class="h-full bg-white scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		
+		<!-- SEO Meta Tags -->
+		<title>Debt vs. Invest Calculator</title>
+		<meta name="description" content="Calculate your true, tax-adjusted yields on HYSAs, T-Bills, Stocks, and IRAs compared to guaranteed car loan, student loan, or mortgage payoff." />
+		
+		<!-- Typography (Plus Jakarta Sans for premium Geist-like geometric sans headlines) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+		
+		<!-- Privacy-friendly Analytics (Plausible) -->
+		<script defer data-domain="debtvsinvestcalculator.com" src="https://plausible.io/js/script.js"></script>
 	</head>
-	<body>
-		<slot />
+	<body class="h-full bg-[#ffffff] text-[#171717] font-sans antialiased selection:bg-neutral-200 selection:text-black relative">
+		
+		<!-- Vercel/LifeLink-Inspired Light Graph Paper Grid Backdrop -->
+		<div class="fixed inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.015)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none z-0"></div>
+		
+		<!-- Subtle light purple background glow for premium Vercel effect -->
+		<div class="fixed top-0 left-0 right-0 h-[400px] bg-[radial-gradient(ellipse_80%_80%_at_50%_-10%,rgba(121,40,202,0.025),rgba(255,255,255,0))] pointer-events-none z-0"></div>
+		
+		<main class="relative z-10 min-h-screen flex flex-col justify-between">
+			<slot />
+		</main>
 	</body>
 </html>
 
-<style>
+<style is:global>
 	html,
 	body {
 		margin: 0;
 		width: 100%;
 		height: 100%;
+	}
+	
+	/* Plus Jakarta Sans matches Geist styling perfectly */
+	body {
+		font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+	}
+
+	/* Geist Mono override for data tables */
+	.font-mono {
+		font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace !important;
+	}
+
+	/* Sleek Scrollbars */
+	::-webkit-scrollbar {
+		width: 6px;
+		height: 6px;
+	}
+	::-webkit-scrollbar-track {
+		background: #ffffff;
+	}
+	::-webkit-scrollbar-thumb {
+		background: #ebebeb;
+		border-radius: 999px;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #a1a1a1;
 	}
 </style>

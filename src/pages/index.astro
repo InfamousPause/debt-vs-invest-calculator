@@ -1,11 +1,93 @@
 ---
-import Welcome from '../components/Welcome.astro';
+// src/pages/index.astro
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import CalculatorDashboard from '../components/CalculatorDashboard.tsx';
+import { DollarSign, ShieldAlert, BookOpen } from 'lucide-react';
 ---
 
 <Layout>
-	<Welcome />
+	<div class="flex-grow flex flex-col justify-start">
+		{/* Navigation Header (Clean, Light Glassmorphic Style) */}
+		<nav class="max-w-7xl w-full mx-auto px-4 py-4 flex justify-between items-center border-b border-neutral-100">
+			<div class="flex items-center gap-2">
+				<div class="w-6 h-6 rounded bg-[#171717] flex items-center justify-center text-white font-mono font-bold text-xs">%</div>
+				<span class="font-bold text-[#171717] tracking-tight text-sm">Debt vs. Invest Calculator</span>
+			</div>
+			<div class="flex items-center gap-4 text-xs text-neutral-400 font-medium">
+				<span class="text-neutral-300">|</span>
+				<span>v1.2.0 Stable</span>
+			</div>
+		</nav>
+
+		{/* Hero Onboarding Section (Saves user bounce from immediate data shock) */}
+		<section class="max-w-7xl w-full mx-auto px-4 pt-12 pb-8 text-center space-y-6">
+			
+			{/* Hook Title & Headline */}
+			<div class="space-y-3 max-w-3xl mx-auto">
+				<h2 class="text-4xl md:text-5xl font-extrabold text-[#171717] tracking-tight leading-[1.1]">
+					Stop Guessing. <br class="hidden sm:inline" />
+					Calculate Your Real Spread.
+				</h2>
+				<p class="text-neutral-500 text-base max-w-xl mx-auto leading-relaxed">
+					Most financial advice ignores tax-drag. Savings accounts and stock dividends lose up to 40% of their growth to federal and state brackets. This calculator reveals the mathematically correct path.
+				</p>
+			</div>
+
+			{/* 3-Step Visual Onboarding Grid */}
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto pt-6 text-left">
+				
+				{/* Step 1 */}
+				<div class="p-5 bg-white border border-neutral-200 rounded-xl space-y-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.01)]">
+					<div class="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center text-xs font-mono font-bold text-neutral-800">1</div>
+					<h4 class="text-sm font-bold text-[#171717]">Tax Bracket Analysis</h4>
+					<p class="text-xs text-neutral-500 leading-normal">
+						Enter your ordinary income and state preset. We parse your AGI to apply federal ordinary, capital gains, and NIIT rates.
+					</p>
+				</div>
+
+				{/* Step 2 */}
+				<div class="p-5 bg-white border border-neutral-200 rounded-xl space-y-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.01)]">
+					<div class="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center text-xs font-mono font-bold text-neutral-800">2</div>
+					<h4 class="text-sm font-bold text-[#171717]">True Cost of Debt</h4>
+					<p class="text-xs text-neutral-500 leading-normal">
+						Input your debt rate. If it's a student loan or mortgage, we'll factor in itemization caps and interest deductions.
+					</p>
+				</div>
+
+				{/* Step 3 */}
+				<div class="p-5 bg-white border border-neutral-200 rounded-xl space-y-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.01)]">
+					<div class="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center text-xs font-mono font-bold text-neutral-800">3</div>
+					<h4 class="text-sm font-bold text-[#171717]">Verdict Centerpiece</h4>
+					<p class="text-xs text-neutral-500 leading-normal">
+						View your guaranteed payoff spread compared side-by-side with 5 major tax-sheltered and taxable asset classes.
+					</p>
+				</div>
+
+			</div>
+
+			{/* Anchor to Dashboard */}
+			<div class="pt-6 border-b border-neutral-100 pb-2">
+				<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#00D09C]/10 border border-[#00D09C]/20 text-[#00b084] font-mono text-[10px] uppercase tracking-wider font-semibold">
+					Interactive Calculator Panel
+				</span>
+			</div>
+
+		</section>
+
+		{/* Hydrated interactive dashboard below the fold */}
+		<CalculatorDashboard client:load />
+	</div>
+
+	{/* Footer */}
+	<footer class="border-t border-neutral-150 bg-[#fafafa]/50 py-8 relative z-10">
+		<div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
+			<div>
+				© {new Date().getFullYear()} Debt vs. Invest Calculator. Built as an open-source solopreneur tool.
+			</div>
+			<div class="flex gap-4">
+				<a href="#disclosures" class="hover:text-neutral-700">Disclosures</a>
+				<a href="#privacy" class="hover:text-neutral-700">Privacy Policy</a>
+			</div>
+		</div>
+	</footer>
 </Layout>

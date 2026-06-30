@@ -22,3 +22,21 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local editor / IDE configurations
+.vscode/
+.kilocode/
+.history/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# agents / workspace customizations
+.agents/
+.claude/
+skills-lock.json
+
+# typescript build info
+*.tsbuildinfo
