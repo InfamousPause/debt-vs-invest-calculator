@@ -395,13 +395,14 @@ export default function CalculatorDashboard() {
             {/* Income Input Slider & Type Box */}
             <div className="space-y-2">
               <div className="flex justify-between text-sm items-center">
-                <label className="text-neutral-600 font-semibold flex items-center">
+                <label htmlFor="incomeInput" className="text-neutral-700 font-semibold flex items-center">
                   Your AGI (W-2 Income)
                   <Tooltip text="Adjusted Gross Income. Found on Line 11 of Form 1040. Determines your marginal tax bracket." />
                 </label>
                 <div className="flex items-center gap-1">
-                  <span className="text-neutral-400 font-mono text-xs">$</span>
+                  <span className="text-neutral-500 font-mono text-xs">$</span>
                   <input 
+                    id="incomeInput"
                     type="number" 
                     value={income} 
                     onChange={(e) => setIncome(Math.max(0, parseFloat(e.target.value) || 0))}
@@ -410,6 +411,7 @@ export default function CalculatorDashboard() {
                 </div>
               </div>
               <input 
+                aria-label="AGI W-2 Income range slider"
                 type="range" 
                 min="10000" 
                 max="500000" 
@@ -418,7 +420,7 @@ export default function CalculatorDashboard() {
                 onChange={(e) => setIncome(parseFloat(e.target.value))}
                 className="w-full accent-[#171717] bg-neutral-100 h-1 rounded-lg appearance-none cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
+              <div className="flex justify-between text-[10px] text-neutral-500 font-mono">
                 <span>$10,000</span>
                 <span>$500,000</span>
               </div>
@@ -459,8 +461,9 @@ export default function CalculatorDashboard() {
             {statePreset === 'Custom' && (
               <div className="space-y-2">
                 <div className="flex justify-between text-xs items-center">
-                  <label className="text-neutral-500">Custom State Tax Rate</label>
+                  <label htmlFor="stateTaxInput" className="text-neutral-700 font-medium">Custom State Tax Rate</label>
                   <input 
+                    id="stateTaxInput"
                     type="number" 
                     step="0.01"
                     value={parseFloat((stateTaxRate * 100).toFixed(2))}
@@ -469,6 +472,7 @@ export default function CalculatorDashboard() {
                   />
                 </div>
                 <input 
+                  aria-label="Custom State Tax rate range slider"
                   type="range" 
                   min="0" 
                   max="0.15" 
@@ -483,11 +487,12 @@ export default function CalculatorDashboard() {
             {/* Emergency Fund Months */}
             <div className="space-y-2">
               <div className="flex justify-between text-sm items-center">
-                <label className="text-neutral-600 font-semibold flex items-center">
+                <label htmlFor="emergencyFundInput" className="text-neutral-700 font-semibold flex items-center">
                   Emergency Reserves
                   <Tooltip text="Months of living expenses held in cash. Safety limits prioritize liquid reserves over spreadsheets." />
                 </label>
                 <input 
+                  id="emergencyFundInput"
                   type="number" 
                   value={emergencyFundMonths}
                   onChange={(e) => setEmergencyFundMonths(Math.max(0, parseInt(e.target.value) || 0))}
@@ -495,6 +500,7 @@ export default function CalculatorDashboard() {
                 />
               </div>
               <input 
+                aria-label="Emergency Reserves months range slider"
                 type="range" 
                 min="0" 
                 max="12" 
@@ -547,19 +553,21 @@ export default function CalculatorDashboard() {
             {/* Debt Interest Rate Slider */}
             <div className="space-y-2">
               <div className="flex justify-between text-sm items-center">
-                <label className="text-neutral-600 font-semibold">Nominal Debt Interest Rate</label>
+                <label htmlFor="debtRateInput" className="text-neutral-700 font-semibold">Nominal Debt Interest Rate</label>
                 <div className="flex items-center">
                   <input 
+                    id="debtRateInput"
                     type="number" 
                     step="0.01"
                     value={parseFloat((debtRate * 100).toFixed(2))}
                     onChange={(e) => setDebtRate((parseFloat(e.target.value) || 0) / 100)}
                     className="w-16 text-right bg-[#fafafa] border border-neutral-200 rounded px-1.5 py-0.5 font-mono text-xs focus:outline-none"
                   />
-                  <span className="text-neutral-400 font-mono text-xs ml-0.5">%</span>
+                  <span className="text-neutral-500 font-mono text-xs ml-0.5">%</span>
                 </div>
               </div>
               <input 
+                aria-label="Nominal Debt interest rate range slider"
                 type="range" 
                 min="0.01" 
                 max="0.15" 
@@ -574,13 +582,14 @@ export default function CalculatorDashboard() {
             {debtType !== 'consumer' && (
               <div className="space-y-2">
                 <div className="flex justify-between text-sm items-center">
-                  <label className="text-neutral-600 font-semibold flex items-center">
+                  <label htmlFor="annualInterestPaidInput" className="text-neutral-600 font-semibold flex items-center">
                     Annual Interest Paid
                     <Tooltip text="Approximate interest paid this calendar year. Deductible caps apply." />
                   </label>
                   <div className="flex items-center gap-1">
                     <span className="text-neutral-400 font-mono text-xs">$</span>
                     <input 
+                      id="annualInterestPaidInput"
                       type="number" 
                       value={annualInterestPaid}
                       onChange={(e) => setAnnualInterestPaid(Math.max(0, parseFloat(e.target.value) || 0))}
@@ -589,6 +598,7 @@ export default function CalculatorDashboard() {
                   </div>
                 </div>
                 <input 
+                  aria-label="Annual Interest Paid range slider"
                   type="range" 
                   min="100" 
                   max="20000" 
@@ -630,9 +640,10 @@ export default function CalculatorDashboard() {
                   {/* Stock Returns Slider */}
                   <div className="space-y-2">
                     <div className="flex justify-between text-xs items-center">
-                      <label className="text-neutral-500 font-medium">Stock Market Expected Return</label>
+                      <label htmlFor="stockReturnsInput" className="text-neutral-500 font-medium">Stock Market Expected Return</label>
                       <div className="flex items-center">
                         <input 
+                          id="stockReturnsInput"
                           type="number" 
                           step="0.1"
                           value={parseFloat((investmentExpectedReturn * 100).toFixed(1))}
@@ -643,6 +654,7 @@ export default function CalculatorDashboard() {
                       </div>
                     </div>
                     <input 
+                      aria-label="Stock Market Expected Return range slider"
                       type="range" 
                       min="0.01" 
                       max="0.15" 
@@ -656,7 +668,7 @@ export default function CalculatorDashboard() {
                   {/* Horizon Slider */}
                   <div className="space-y-2">
                     <div className="flex justify-between text-xs items-center">
-                      <label className="text-neutral-500 font-medium">Compounding Time Horizon</label>
+                      <label htmlFor="horizonInput" className="text-neutral-500 font-medium">Compounding Time Horizon</label>
                       <input 
                         type="number" 
                         value={timeHorizonYears}
@@ -695,8 +707,9 @@ export default function CalculatorDashboard() {
                         <div className="space-y-4 animate-fade-in">
                           <div className="space-y-2">
                             <div className="flex justify-between text-[11px] items-center">
-                              <label className="text-neutral-555">SALT Taxes Paid (Base $40.4k cap)</label>
+                              <label htmlFor="saltPaidInput" className="text-neutral-700">SALT Taxes Paid (Base $40.4k cap)</label>
                               <input 
+                                id="saltPaidInput"
                                 type="number" 
                                 value={saltPaid}
                                 onChange={(e) => setSaltPaid(Math.max(0, parseFloat(e.target.value) || 0))}
@@ -704,6 +717,7 @@ export default function CalculatorDashboard() {
                               />
                             </div>
                             <input 
+                              aria-label="SALT Taxes Paid range slider"
                               type="range" 
                               min="0" 
                               max="50000" 
@@ -716,8 +730,9 @@ export default function CalculatorDashboard() {
 
                           <div className="space-y-2">
                             <div className="flex justify-between text-[11px] items-center">
-                              <label className="text-neutral-555">Charitable Contributions</label>
+                              <label htmlFor="charityInput" className="text-neutral-700">Charitable Contributions</label>
                               <input 
+                                id="charityInput"
                                 type="number" 
                                 value={charitableContributions}
                                 onChange={(e) => setCharitableContributions(Math.max(0, parseFloat(e.target.value) || 0))}
@@ -725,6 +740,7 @@ export default function CalculatorDashboard() {
                               />
                             </div>
                             <input 
+                              aria-label="Charitable Contributions range slider"
                               type="range" 
                               min="0" 
                               max="30000" 
