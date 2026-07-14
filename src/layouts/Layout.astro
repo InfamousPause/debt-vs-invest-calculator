@@ -13,8 +13,80 @@ import '../styles/global.css';
 		<meta name="generator" content={Astro.generator} />
 		
 		<!-- SEO Meta Tags -->
-		<title>Debt vs. Invest Calculator</title>
+		<title>Pay Off Debt or Invest Calculator — Tax-Adjusted (2026)</title>
 		<meta name="description" content="Calculate your true, tax-adjusted yields on HYSAs, T-Bills, Stocks, and IRAs compared to guaranteed car loan, student loan, or mortgage payoff." />
+		<link rel="canonical" href="https://debt-vs-invest-calculator.pages.dev/" />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://debt-vs-invest-calculator.pages.dev/" />
+		<meta property="og:title" content="Pay Off Debt or Invest Calculator — Tax-Adjusted (2026)" />
+		<meta property="og:description" content="Calculate your true, tax-adjusted yields on HYSAs, T-Bills, Stocks, and IRAs compared to guaranteed car loan, student loan, or mortgage payoff." />
+		<meta property="og:image" content="https://debt-vs-invest-calculator.pages.dev/og-image.png" />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content="https://debt-vs-invest-calculator.pages.dev/" />
+		<meta property="twitter:title" content="Pay Off Debt or Invest Calculator — Tax-Adjusted (2026)" />
+		<meta property="twitter:description" content="Calculate your true, tax-adjusted yields on HYSAs, T-Bills, Stocks, and IRAs compared to guaranteed car loan, student loan, or mortgage payoff." />
+		<meta property="twitter:image" content="https://debt-vs-invest-calculator.pages.dev/og-image.png" />
+
+		<!-- JSON-LD Structured Data -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				"name": "Debt vs. Invest Calculator",
+				"operatingSystem": "All",
+				"applicationCategory": "FinanceApplication",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"description": "Calculate your true, tax-adjusted yields on HYSAs, T-Bills, Stocks, and IRAs compared to guaranteed car loan, student loan, or mortgage payoff."
+			}
+		</script>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"name": "Should I pay off my car loan, student loan, or invest in stocks?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Paying off debt provides a guaranteed, tax-free return equal to the interest rate on the debt. Investing in stocks offers potentially higher returns but carries risk and is subject to annual tax drag (ordinary income tax on HYSA interest, or dividend and capital gains drag on index funds). This calculator accounts for W-2 income brackets and deductions to find the exact mathematical winner."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Is it better to pay off a car loan or invest in stocks?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Unlike student loans and mortgages, car loan interest is generally not tax-deductible (except under special provisions like the OBBBA). Thus, paying off a car loan is equivalent to earning a guaranteed, tax-free return equal to the interest rate. If your tax-adjusted investment returns are lower than the car loan rate, payoff wins."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Does HYSA interest get taxed and how does tax drag affect returns?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Yes, interest from High-Yield Savings Accounts (HYSAs) is taxed annually at your marginal ordinary income tax rate. For high earners, this tax drag can reduce your return by 30% to 40% or more (including federal tax, state tax, and the Net Investment Income Tax (NIIT)), making debt payoff much more attractive."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Is mortgage interest tax deductible in 2026?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Under the current 2026 tax rules, mortgage interest is deductible only if you itemize deductions rather than taking the standard deduction ($16,100 Single / $32,200 MFJ). High earners with AGI exceeding the 37% federal ordinary bracket threshold ($640,600 Single / $768,700 MFJ) will also face a 2/37ths reduction in their itemized deduction benefits."
+						}
+					}
+				]
+			}
+		</script>
 		
 		<!-- Typography (Plus Jakarta Sans for premium Geist-like geometric sans headlines) -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
