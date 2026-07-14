@@ -1,0 +1,75 @@
+---
+// src/pages/privacy.astro
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<div class="flex-grow flex flex-col justify-start">
+		{/* Navigation Header */}
+		<nav class="max-w-7xl w-full mx-auto px-4 py-4 flex justify-between items-center border-b border-neutral-100">
+			<div class="flex items-center gap-2">
+				<a href="/" class="w-6 h-6 rounded bg-[#171717] flex items-center justify-center text-white font-mono font-bold text-xs hover:bg-neutral-800 transition-colors">%</a>
+				<a href="/" class="font-bold text-[#171717] tracking-tight text-sm hover:text-neutral-600 transition-colors">Debt vs. Invest Calculator</a>
+			</div>
+			<div class="flex items-center gap-4 text-xs text-neutral-400 font-medium">
+				<a href="/" class="hover:text-neutral-600 transition-colors">Back to Calculator</a>
+			</div>
+		</nav>
+
+		{/* Privacy Content */}
+		<section class="max-w-3xl w-full mx-auto px-4 py-16 space-y-8 font-sans">
+			<div class="space-y-3">
+				<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-neutral-100 text-neutral-600 font-mono text-[10px] uppercase tracking-wider font-semibold">
+					Legal
+				</span>
+				<h1 class="text-3xl md:text-4xl font-extrabold text-[#171717] tracking-tight leading-tight">
+					Privacy Policy.
+				</h1>
+				<p class="text-neutral-400 font-mono text-xs">Last updated: July 14, 2026</p>
+			</div>
+
+			<div class="space-y-6 text-xs md:text-sm text-neutral-600 leading-relaxed border-t border-neutral-100 pt-8">
+				<div class="space-y-3">
+					<h2 class="text-base font-bold text-neutral-800">1. Data Collection</h2>
+					<p>
+						The Debt vs. Invest Calculator operates as a client-side utility tool. We do not collect, store, transmit, or sell any personal information, financial inputs, AGI figures, or debt details entered into the calculator.
+					</p>
+				</div>
+
+				<div class="space-y-3">
+					<h2 class="text-base font-bold text-neutral-800">2. Cookies and Tracking</h2>
+					<p>
+						We do not use browser cookies or storage trackers to monitor your sessions. We implement Plausible Analytics, a lightweight, privacy-first web analytics service that does not set cookies and respects user privacy.
+					</p>
+				</div>
+
+				<div class="space-y-3">
+					<h2 class="text-base font-bold text-neutral-800">3. URL Parameter Persistence</h2>
+					<p>
+						Every parameter change you make in the calculator is saved dynamically inside your browser's URL query string. This is managed locally by your browser. No data is stored on our servers.
+					</p>
+				</div>
+
+				<div class="space-y-3">
+					<h2 class="text-base font-bold text-neutral-800">4. Third-Party Links</h2>
+					<p>
+						Our site may contain links to affiliate partners (like SoFi). We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party websites.
+					</p>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	{/* Footer */}
+	<footer class="border-t border-neutral-150 bg-[#fafafa]/50 py-8 relative z-10">
+		<div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
+			<div>
+				© {new Date().getFullYear()} Debt vs. Invest Calculator. Built as an open-source solopreneur tool.
+			</div>
+			<div class="flex gap-4">
+				<a href="/#disclosures" class="hover:text-neutral-700">Disclosures</a>
+				<a href="/privacy/" class="hover:text-neutral-700">Privacy Policy</a>
+			</div>
+		</div>
+	</footer>
+</Layout>

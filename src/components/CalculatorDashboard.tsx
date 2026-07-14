@@ -983,6 +983,7 @@ export default function CalculatorDashboard() {
             {/* Toggle legal modal disclosures */}
             <div className="bg-[#ffffff] border border-neutral-200 rounded-xl p-4 sm:w-60 flex items-center justify-center">
               <button 
+                id="disclosures"
                 onClick={() => setShowDisclosures(true)}
                 className="flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-neutral-600 uppercase tracking-wider transition-colors"
               >
